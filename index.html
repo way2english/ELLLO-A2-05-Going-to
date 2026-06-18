@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Way2English — A2-05 Going To (Future Tense)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#4361ee; --violet:#7c3aed; --teal:#0d9488;
+  --green:#16a34a; --red:#dc2626;
+  --bg:#f8fafc; --card:#ffffff; --text:#1e293b; --muted:#64748b; --border:#e2e8f0;
+  --shadow:0 4px 24px rgba(67,97,238,.10); --radius:16px;
+}
+*{box-sizing:border-box;}
+body{
+  margin:0; font-family:'Plus Jakarta Sans',sans-serif; background:var(--bg); color:var(--text);
+  padding-bottom:90px;
+}
+.hero{
+  background:linear-gradient(135deg,#1e3a8a 0%,#4361ee 55%,#7c3aed 100%);
+  color:#fff; padding:32px 20px 28px; text-align:center;
+}
+.hero h1{ margin:0 0 6px; font-size:24px; font-weight:800; }
+.hero p{ margin:0; opacity:.9; font-size:14px; }
+
+.stepper{
+  display:flex; overflow-x:auto; gap:8px; padding:14px 12px; background:#fff;
+  border-bottom:1px solid var(--border); position:sticky; top:0; z-index:50;
+  -webkit-overflow-scrolling:touch;
+}
+.step-btn{
+  flex:0 0 auto; display:flex; flex-direction:column; align-items:center; gap:4px;
+  background:var(--bg); border:1px solid var(--border); border-radius:12px;
+  padding:8px 12px; cursor:pointer; font-family:inherit; font-size:11px; color:var(--muted);
+  font-weight:600; min-width:64px; transition:.2s;
+}
+.step-btn .ic{ font-size:18px; }
+.step-btn.active{ background:var(--blue); color:#fff; border-color:var(--blue); }
+.step-btn.done{ background:#dcfce7; border-color:var(--green); color:var(--green); }
+.step-btn.done.active{ background:var(--green); color:#fff; }
+
+.container{ max-width:760px; margin:0 auto; padding:18px 14px; }
+.step-panel{ display:none; }
+.step-panel.active{ display:block; animation:fadeUp .35s ease both; }
+@keyframes fadeUp{ from{opacity:0; transform:translateY(18px);} to{opacity:1; transform:none;} }
+
+.card{
+  background:var(--card); border:1px solid var(--border); border-radius:var(--radius);
+  box-shadow:var(--shadow); padding:18px; margin-bottom:16px;
+}
+.card h2{ margin:0 0 12px; font-size:18px; font-weight:800; }
+.card h3{ margin:0 0 10px; font-size:15px; font-weight:700; color:var(--violet); }
+
+.nav-row{ display:flex; justify-content:space-between; gap:10px; margin-top:8px; }
+.nav-btn{
+  flex:1; padding:12px; border-radius:12px; border:none; font-weight:700; font-size:14px;
+  cursor:pointer; font-family:inherit; background:var(--blue); color:#fff;
+}
+.nav-btn.secondary{ background:var(--bg); color:var(--text); border:1px solid var(--border); }
+
+.vimeo-wrap{ position:relative; padding-bottom:56.25%; height:0; border-radius:14px; overflow:hidden; margin-bottom:16px; }
+.vimeo-wrap iframe{ position:absolute; inset:0; width:100%; height:100%; border:0; }
+
+.conv-list{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.conv-list div{
+  background:var(--bg); border:1px solid var(--border); border-radius:12px; padding:10px 12px;
+  font-size:13px; font-weight:600;
+}
+
+.vocab-grid{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:14px; }
+.vocab-item{
+  display:flex; align-items:center; justify-content:space-between; gap:8px;
+  background:var(--bg); border:1px solid var(--border); border-radius:12px; padding:10px 12px;
+}
+.vocab-word{ font-weight:700; font-size:14px; flex:1; }
+.vocab-ua{ font-size:12px; color:var(--muted); margin-top:3px; font-weight:500; }
+.speak-btn{
+  background:var(--blue); color:#fff; border:none; border-radius:8px; width:34px; height:34px;
+  font-size:16px; cursor:pointer; flex:0 0 auto;
+}
+.listen-all-btn{
+  display:block; width:100%; padding:12px; border-radius:12px; border:none;
+  background:var(--violet); color:#fff; font-weight:700; font-size:14px; cursor:pointer; font-family:inherit;
+  margin-bottom:6px;
+}
+
+.conv-img{ display:block; width:100%; border-radius:12px; margin-bottom:12px; }
+audio{ display:block; width:100%; margin-bottom:16px; }
+
+.quiz-q{ margin-bottom:16px; }
+.quiz-q p{ font-weight:700; margin:0 0 8px; font-size:14px; }
+.quiz-opt{
+  display:block; width:100%; text-align:left; padding:10px 14px; margin-bottom:6px;
+  border:1px solid var(--border); border-radius:10px; background:#fff; cursor:pointer;
+  font-family:inherit; font-size:13px; color:var(--text); transition:.15s;
+}
+.quiz-opt:hover:not(:disabled){ border-color:var(--blue); }
+.quiz-opt.correct{ background:#dcfce7; border-color:var(--green); color:#166534; font-weight:700; }
+.quiz-opt.wrong{ background:#fee2e2; border-color:var(--red); color:#991b1b; }
+.quiz-opt:disabled{ cursor:default; }
+.quiz-result{ margin-top:8px; padding:10px 14px; border-radius:10px; font-weight:800; font-size:14px; text-align:center; }
+.quiz-result.pass{ background:#dcfce7; color:#166534; }
+.quiz-result.fail{ background:#fef9c3; color:#854d0e; }
+
+.pzl-line{ font-size:14px; line-height:2.4; margin-bottom:6px; }
+.pzl-sel{
+  font-family:inherit; font-size:13px; padding:4px 8px; border-radius:8px; border:1px solid var(--border);
+  background:#fff; color:var(--text); margin:0 3px;
+}
+.pzl-sel.correct{ border-color:var(--green); background:#dcfce7; color:#166534; font-weight:700; }
+.pzl-sel.wrong{ border-color:var(--red); background:#fee2e2; color:#991b1b; }
+.pzl-audio-label{ font-size:12px; color:var(--muted); font-style:italic; margin:14px 0 6px; }
+.check-btn{
+  padding:10px 18px; border-radius:10px; border:none; background:var(--teal); color:#fff;
+  font-weight:700; font-size:14px; cursor:pointer; font-family:inherit; margin-top:6px;
+}
+.pzl-score{ margin-top:8px; font-weight:800; font-size:14px; color:var(--violet); }
+
+.car-slide{ display:none; }
+.car-slide.active{ display:block; animation:fadeUp .3s ease both; }
+.reading-conv{ font-size:15px; line-height:2; }
+.reading-speaker{ font-weight:800; color:var(--blue); }
+.reading-line{ margin-bottom:4px; }
+.hint-box{
+  background:#eef2ff; border:1px dashed var(--blue); border-radius:10px; padding:10px 14px;
+  font-size:13px; color:var(--blue); font-weight:600; margin-bottom:14px; text-align:center;
+}
+.car-nav{ display:flex; align-items:center; justify-content:space-between; margin-top:14px; }
+.car-nav button{
+  padding:10px 16px; border-radius:10px; border:1px solid var(--border); background:#fff;
+  font-weight:700; font-size:13px; cursor:pointer; font-family:inherit;
+}
+.car-nav button:disabled{ opacity:.4; cursor:default; }
+.car-counter{ font-weight:800; color:var(--muted); font-size:13px; }
+
+.fc-grid{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.fc-card{ position:relative; height:130px; cursor:pointer; perspective:1000px; }
+.fc-inner{ position:relative; width:100%; height:100%; transition:transform .5s; transform-style:preserve-3d; }
+.fc-card.flipped .fc-inner{ transform:rotateY(180deg); }
+.fc-front,.fc-back{
+  position:absolute; inset:0; border-radius:12px; display:flex; flex-direction:column;
+  align-items:center; justify-content:center; text-align:center; padding:10px; backface-visibility:hidden;
+  font-size:13px; font-weight:700;
+}
+.fc-front{ background:linear-gradient(135deg,#1e3a8a,#4361ee,#7c3aed); color:#fff; }
+.fc-front .hint{ font-size:11px; font-weight:500; opacity:.85; margin-top:6px; }
+.fc-back{ background:#fff; border:1px solid var(--border); color:var(--text); transform:rotateY(180deg); }
+.flip-all-btn{
+  display:block; width:100%; padding:12px; border-radius:12px; border:none;
+  background:var(--blue); color:#fff; font-weight:700; font-size:14px; cursor:pointer; font-family:inherit;
+  margin-bottom:14px;
+}
+
+.sp-line{ font-size:14px; line-height:2; margin-bottom:6px; }
+.sp-role{ font-weight:800; color:var(--violet); margin-right:6px; }
+.sp-blank{ display:inline-block; width:260px; border-bottom:2px dashed var(--violet); color:var(--muted); font-size:13px; font-style:italic; }
+.sp-interview-note{ font-size:12px; color:var(--muted); font-style:italic; text-align:center; margin-bottom:16px; }
+
+.results-fab{
+  position:fixed; bottom:18px; right:18px; background:var(--violet); color:#fff; border:none;
+  border-radius:30px; padding:14px 18px; font-weight:800; font-size:14px; cursor:pointer;
+  box-shadow:0 6px 20px rgba(124,58,237,.4); z-index:100; font-family:inherit;
+}
+.modal-overlay{
+  display:none; position:fixed; inset:0; background:rgba(15,23,42,.55); z-index:200;
+  align-items:center; justify-content:center; padding:16px;
+}
+.modal-overlay.open{ display:flex; }
+.modal-box{
+  background:#fff; border-radius:16px; padding:22px; max-width:420px; width:100%;
+  max-height:85vh; overflow-y:auto;
+}
+.modal-box h2{ margin-top:0; }
+.modal-box table{ width:100%; border-collapse:collapse; font-size:14px; margin-bottom:12px; }
+.modal-box td{ padding:6px 4px; border-bottom:1px solid var(--border); }
+.modal-total{ text-align:center; font-size:20px; font-weight:800; margin:10px 0 14px; }
+.modal-box textarea{
+  width:100%; height:160px; font-family:'JetBrains Mono',monospace; font-size:12px;
+  border:1px solid var(--border); border-radius:10px; padding:10px; resize:vertical;
+}
+.modal-close{
+  margin-top:12px; width:100%; padding:12px; border-radius:10px; border:none;
+  background:var(--bg); border:1px solid var(--border); font-weight:700; cursor:pointer; font-family:inherit;
+}
+.copy-btn{
+  margin-top:8px; width:100%; padding:12px; border-radius:10px; border:none;
+  background:var(--teal); color:#fff; font-weight:700; cursor:pointer; font-family:inherit;
+}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <h1>Way2English — A2-05</h1>
+  <p>Going to — майбутній час (плани і намір)</p>
+</div>
+
+<div class="stepper" id="stepper"></div>
+
+<div class="container">
+
+  <!-- STEP 0: WATCH -->
+  <div class="step-panel active" id="panel-0">
+    <div class="card">
+      <h2>🎬 Watch</h2>
+      <div class="vimeo-wrap">
+        <iframe src="https://player.vimeo.com/video/950450482" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+      </div>
+      <h3>У цьому відео 4 розмови:</h3>
+      <div class="conv-list">
+        <div>1️⃣ Сьогодні ввечері (Tonight)</div>
+        <div>2️⃣ Кемпінг (Camping)</div>
+        <div>3️⃣ Барбекю (BBQ)</div>
+        <div>4️⃣ Відпустка (Vacation)</div>
+      </div>
+      <div class="nav-row">
+        <button class="nav-btn" onclick="goStep(1)">Далі →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 1: СЛОВА -->
+  <div class="step-panel" id="panel-1">
+    <div class="card">
+      <h2>📚 Слова</h2>
+      <button class="listen-all-btn" onclick="listenAll()">🔊 Послухати всі слова</button>
+      <div class="vocab-grid" id="vocabGrid"></div>
+      <div class="nav-row">
+        <button class="nav-btn secondary" onclick="goStep(0)">← Назад</button>
+        <button class="nav-btn" onclick="goStep(2)">Далі →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEPS 2-5: CONVERSATIONS (generated by JS) -->
+  <div class="step-panel" id="panel-2"></div>
+  <div class="step-panel" id="panel-3"></div>
+  <div class="step-panel" id="panel-4"></div>
+  <div class="step-panel" id="panel-5"></div>
+
+  <!-- STEP 6: ПАЗЛ -->
+  <div class="step-panel" id="panel-6">
+    <div class="card">
+      <h2>🧩 Пазл</h2>
+      <p style="font-size:13px;color:var(--muted);margin-top:-4px;">Обери правильне слово з випадаючого списку для кожної розмови.</p>
+    </div>
+    <div id="puzzleContainer"></div>
+    <div class="card">
+      <div class="nav-row">
+        <button class="nav-btn secondary" onclick="goStep(5)">← Назад</button>
+        <button class="nav-btn" onclick="goStep(7)">Далі →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 7: ЧИТАННЯ -->
+  <div class="step-panel" id="panel-7">
+    <div class="card">
+      <h2>📖 Читання</h2>
+      <div class="hint-box">🇺🇦 Прочитай репліку англійською та переклади усно</div>
+      <div id="readingSlides"></div>
+      <div class="car-nav">
+        <button id="rprev" onclick="carNav('r',-1)" disabled>← Назад</button>
+        <span class="car-counter" id="rcounter">1 / 4</span>
+        <button id="rnext" onclick="carNav('r',1)">Далі →</button>
+      </div>
+      <div class="nav-row">
+        <button class="nav-btn secondary" onclick="goStep(6)">← Крок 6</button>
+        <button class="nav-btn" onclick="goStep(8)">Крок 9 →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 8: КАРТКИ -->
+  <div class="step-panel" id="panel-8">
+    <div class="card">
+      <h2>🃏 Картки</h2>
+      <button class="flip-all-btn" onclick="flipAll()">🔄 Перевернути всі</button>
+      <div class="fc-grid" id="fcGrid"></div>
+      <div class="nav-row" style="margin-top:14px;">
+        <button class="nav-btn secondary" onclick="goStep(7)">← Назад</button>
+        <button class="nav-btn" onclick="goStep(9)">Далі →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 9: ГОВОРИМО -->
+  <div class="step-panel" id="panel-9">
+    <div class="card">
+      <h2>🗣️ Говоримо</h2>
+      <div id="speakingSlides"></div>
+      <div class="car-nav">
+        <button id="spprev" onclick="carNav('sp',-1)" disabled>← Назад</button>
+        <span class="car-counter" id="spcounter">1 / 4</span>
+        <button id="spnext" onclick="carNav('sp',1)">Далі →</button>
+      </div>
+      <div class="nav-row">
+        <button class="nav-btn secondary" onclick="goStep(8)">← Назад</button>
+        <button class="nav-btn" onclick="openResults()">📊 Подивитись результати</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- FAB -->
+<button class="results-fab" onclick="openResults()">📊 Результати <span id="fabScore">0/0</span></button>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="resultsModal">
+  <div class="modal-box">
+    <h2>📊 Результати</h2>
+    <table><tbody id="resultsBody"></tbody></table>
+    <div class="modal-total" id="resultsTotal"></div>
+    <p style="font-size:12px;color:var(--muted);margin-bottom:4px;">Скопіюй звіт та надішли вчителю:</p>
+    <textarea id="resultsText" readonly></textarea>
+    <button class="copy-btn" onclick="copyResults()">📋 Скопіювати звіт</button>
+    <button class="modal-close" onclick="closeResults()">Закрити</button>
+  </div>
+</div>
+
+<script>
+/* ============ DATA ============ */
+
+const VOCAB = [
+  { en: 'tonight', ua: 'сьогодні ввечері' },
+  { en: "No, I'll pass.", ua: 'Ні, я пропущу.' },
+  { en: 'Are you sure?', ua: 'Ти впевнений(а)?' },
+  { en: 'take it easy', ua: 'відпочивати, не напружуватися' },
+  { en: 'campground', ua: 'кемпінг (місце для табору)' },
+  { en: 'stay in a cabin', ua: 'зупинитися в будиночку' },
+  { en: 'lake', ua: 'озеро' },
+  { en: 'barbecue', ua: 'барбекю' },
+  { en: 'grill either chicken or steak', ua: 'смажити курку або стейк' },
+  { en: 'dessert', ua: 'десерт' },
+  { en: 'vacation', ua: 'відпустка' },
+  { en: 'Lucky you!', ua: 'Щасливчик!' },
+];
+
+const CONVS = [
+  {
+    title: 'Conversation 1 — Tonight',
+    img: 'A2-05-1-Going-To-Tonight.jpg',
+    audio: 'A2-05-1-Going-To-Tonight.mp3',
+    fallback: 'https://elllo.org/Audio/SoundGrammar/A2-Audio4x/A2-05-1-Going-To-Tonight.mp3',
+    text: [
+      { role: 'Woman', line: 'What are you going to do tonight?' },
+      { role: 'Man', line: "I'm just going to stay home. What about you?" },
+      { role: 'Woman', line: "I'm going to the movies with Karen." },
+      { role: 'Man', line: 'Oh? What are you going to see?' },
+      { role: 'Woman', line: 'We\u2019re going to see the new Marvel movie. Do you want to come?' },
+      { role: 'Man', line: "No, I'll pass. But thanks for asking." },
+      { role: 'Woman', line: "Are you sure? It's going to be fun." },
+      { role: 'Man', line: "No thanks. I'm just going to take it easy tonight." },
+      { role: 'Woman', line: 'OK, maybe next time.' },
+    ],
+    questions: [
+      { q: 'What is the man going to do tonight?', opts: ['go to the movies', 'stay home', 'go to a party', 'go camping'], ans: 1 },
+      { q: 'What movie does Karen want to see?', opts: ['a comedy', 'a Marvel movie', 'a horror movie', 'a documentary'], ans: 1 },
+      { q: 'Does the man want to come?', opts: ['Yes, definitely', "No, he'll pass", "He's not sure yet", 'Yes, but later'], ans: 1 },
+    ]
+  },
+  {
+    title: 'Conversation 2 — Camping',
+    img: 'A2-05-2-Going-To-Camping.jpg',
+    audio: 'A2-05-2-Going-To-Camping.mp3',
+    fallback: 'https://elllo.org/Audio/SoundGrammar/A2-Audio4x/A2-05-2-Going-To-Camping.mp3',
+    text: [
+      { role: 'Man', line: 'So, what are you going to do this summer?' },
+      { role: 'Woman', line: "I'm going to visit my grandparents. We're going to go camping." },
+      { role: 'Man', line: 'That sounds fun. Where are you going?' },
+      { role: 'Woman', line: "We're going to stay at a campground near their house." },
+      { role: 'Man', line: 'Oh, are you going to stay in a cabin?' },
+      { role: 'Woman', line: "No, we're going to camp by the lake. It's really beautiful there." },
+      { role: 'Man', line: 'Well, I hope you have a nice trip.' },
+      { role: 'Woman', line: "Thanks. It's going to be a lot of fun." },
+    ],
+    questions: [
+      { q: 'Who is the woman going to visit?', opts: ['her parents', 'her grandparents', 'her friends', 'her cousins'], ans: 1 },
+      { q: 'Where will they camp?', opts: ['in the mountains', 'by the lake', 'in the forest', 'at the beach'], ans: 1 },
+      { q: 'Are they going to stay in a cabin?', opts: ['Yes', 'No, they will camp by the lake', "They haven't decided", 'No, in a hotel'], ans: 1 },
+    ]
+  },
+  {
+    title: 'Conversation 3 — BBQ',
+    img: 'A2-05-3-Going-To-BBQ.jpg',
+    audio: 'A2-05-3-Going-To-BBQ.mp3',
+    fallback: 'https://elllo.org/Audio/SoundGrammar/A2-Audio4x/A2-05-3-Going-To-BBQ.mp3',
+    text: [
+      { role: 'Woman', line: "We're going to a barbecue tonight. Care to join us?" },
+      { role: 'Man', line: 'Oh, I love barbecue! What are you going to cook?' },
+      { role: 'Woman', line: 'We are going to grill either chicken or steak.' },
+      { role: 'Man', line: "That sounds delicious, I'd love to go. When should I come over?" },
+      { role: 'Woman', line: "We're not going to start until 7, so around then." },
+      { role: 'Man', line: 'Great. Should I bring anything?' },
+      { role: 'Woman', line: 'David is going to bring salad, so maybe you can bring dessert.' },
+      { role: 'Man', line: 'Great! How many people are coming?' },
+      { role: 'Woman', line: "There's going to be about 10 people." },
+      { role: 'Man', line: "OK, I'll bring some ice cream." },
+      { role: 'Woman', line: 'Perfect. Everyone will love that.' },
+    ],
+    questions: [
+      { q: 'What are they going to grill?', opts: ['fish', 'chicken or steak', 'vegetables only', 'sausages'], ans: 1 },
+      { q: 'What time does the barbecue start?', opts: ['6', '7', '8', '5'], ans: 1 },
+      { q: 'What is the man going to bring?', opts: ['salad', 'drinks', 'ice cream', 'chairs'], ans: 2 },
+    ]
+  },
+  {
+    title: 'Conversation 4 — Vacation',
+    img: 'A2-05-4-Going-To-Vacation.jpg',
+    audio: 'A2-05-4-Going-To-Vacation.mp3',
+    fallback: 'https://elllo.org/Audio/SoundGrammar/A2-Audio4x/A2-05-4-Going-To-Vacation.mp3',
+    text: [
+      { role: 'Man', line: 'Where are you going for vacation?' },
+      { role: 'Woman', line: "I'm going to Hawaii." },
+      { role: 'Man', line: 'Lucky you! When are you going?' },
+      { role: 'Woman', line: 'Next week, on the 5th.' },
+      { role: 'Man', line: 'How long are you going to be there?' },
+      { role: 'Woman', line: 'About a week. 8 days.' },
+      { role: 'Man', line: 'Where are you going to stay?' },
+      { role: 'Woman', line: "We're going to stay at a resort, on the beach." },
+      { role: 'Man', line: 'Are you going to take your kids?' },
+      { role: 'Woman', line: "No, I'm just going with my husband. My kids are going to stay with their grandparents." },
+      { role: 'Man', line: 'Well, have a nice trip!' },
+      { role: 'Woman', line: "Thanks, I'm excited about it!" },
+    ],
+    questions: [
+      { q: 'Where is the woman going for vacation?', opts: ['Florida', 'Hawaii', 'Mexico', 'California'], ans: 1 },
+      { q: 'How long will she stay?', opts: ['a weekend', 'about a week', 'a month', 'two weeks'], ans: 1 },
+      { q: 'Who is going to stay with the grandparents?', opts: ['the husband', 'the woman', 'the kids', 'nobody'], ans: 2 },
+    ]
+  },
+];
+
+const PUZZLES = [
+  {
+    title: 'Conversation 1 — Tonight',
+    audio: 'A2-05-1-Going-To-Tonight.mp3',
+    fallback: 'https://elllo.org/Audio/SoundGrammar/A2-Audio4x/A2-05-1-Going-To-Tonight.mp3',
+    bank: ['pass','stay','easy','sure','going','see','come','movies'],
+    lines: [
+      { pre: 'Woman: What are you ', word: 'going', post: ' to do tonight?' },
+      { pre: "Man: I'm just going to ", word: 'stay', post: ' home. What about you?' },
+      { pre: "Woman: I'm going to the ", word: 'movies', post: ' with Karen.' },
+      { pre: 'Man: Oh? What are you going to ', word: 'see', post: '?' },
+      { pre: 'Woman: We\u2019re going to see the new Marvel movie. Do you want to ', word: 'come', post: '?' },
+      { pre: "Man: No, I'll ", word: 'pass', post: '. But thanks for asking.' },
+      { pre: 'Woman: Are you ', word: 'sure', post: "? It's going to be fun." },
+      { pre: "Man: No thanks. I'm just going to take it ", word: 'easy', post: ' tonight.' },
+    ]
+  },
+  {
+    title: 'Conversation 2 — Camping',
+    audio: 'A2-05-2-Going-To-Camping.mp3',
+    fallback: 'https://elllo.org/Audio/SoundGrammar/A2-Audio4x/A2-05-2-Going-To-Camping.mp3',
+    bank: ['trip','sounds','visit','stay','lake','summer','lot','near'],
+    lines: [
+      { pre: 'Man: So, what are you going to do this ', word: 'summer', post: '?' },
+      { pre: "Woman: I'm going to ", word: 'visit', post: " my grandparents. We're going to go camping." },
+      { pre: 'Man: That ', word: 'sounds', post: ' fun. Where are you going?' },
+      { pre: "Woman: We're going to stay at a campground ", word: 'near', post: ' their house.' },
+      { pre: 'Man: Oh, are you going to ', word: 'stay', post: ' in a cabin?' },
+      { pre: "Woman: No, we're going to camp by the ", word: 'lake', post: ". It's really beautiful there." },
+      { pre: 'Man: Well, I hope you have a nice ', word: 'trip', post: '.' },
+      { pre: "Woman: Thanks. It's going to be a ", word: 'lot', post: ' of fun.' },
+    ]
+  },
+  {
+    title: 'Conversation 3 — BBQ',
+    audio: 'A2-05-3-Going-To-BBQ.mp3',
+    fallback: 'https://elllo.org/Audio/SoundGrammar/A2-Audio4x/A2-05-3-Going-To-BBQ.mp3',
+    bank: ['until','either','coming','cook','bring','should','Care','dessert'],
+    lines: [
+      { pre: "Woman: We're going to a barbecue tonight. ", word: 'Care', post: ' to join us?' },
+      { pre: 'Man: Oh, I love barbecue! What are you going to ', word: 'cook', post: '?' },
+      { pre: 'Woman: We are going to grill ', word: 'either', post: ' chicken or steak.' },
+      { pre: 'Man: That sounds delicious, I\u2019d love to go. When ', word: 'should', post: ' I come over?' },
+      { pre: "Woman: We're not going to start ", word: 'until', post: ' 7, so around then.' },
+      { skip: true, pre: 'Man: Great. Should I bring anything?' },
+      { pre: 'Woman: David is going to bring salad, so maybe you can bring ', word: 'dessert', post: '.' },
+      { pre: 'Man: Great! How many people are ', word: 'coming', post: '?' },
+      { skip: true, pre: "Woman: There's going to be about 10 people." },
+      { pre: "Man: OK, I'll ", word: 'bring', post: ' some ice cream.' },
+    ]
+  },
+  {
+    title: 'Conversation 4 — Vacation',
+    audio: 'A2-05-4-Going-To-Vacation.mp3',
+    fallback: 'https://elllo.org/Audio/SoundGrammar/A2-Audio4x/A2-05-4-Going-To-Vacation.mp3',
+    bank: ['long','take','When','week','on','vacation','stay','Where'],
+    lines: [
+      { pre: 'Man: Where are you going for ', word: 'vacation', post: '?' },
+      { skip: true, pre: "Woman: I'm going to Hawaii." },
+      { pre: 'Man: Lucky you! ', word: 'When', post: ' are you going?' },
+      { skip: true, pre: 'Woman: Next week, on the 5th.' },
+      { pre: 'Man: How ', word: 'long', post: ' are you going to be there?' },
+      { skip: true, pre: 'Woman: About a week. 8 days.' },
+      { pre: 'Man: ', word: 'Where', post: ' are you going to stay?' },
+      { pre: "Woman: We're going to stay at a resort, ", word: 'on', post: ' the beach.' },
+      { pre: 'Man: Are you going to ', word: 'take', post: ' your kids?' },
+      { pre: "Woman: No, I'm just going with my husband. My kids are going to ", word: 'stay', post: ' with their grandparents.' },
+    ]
+  },
+];
+
+const FLASHCARDS = [
+  { en: "I'm just going to stay home.", ua: 'Я просто залишуся вдома.' },
+  { en: "No, I'll pass.", ua: 'Ні, я пропущу.' },
+  { en: "I'm just going to take it easy tonight.", ua: 'Я просто відпочину сьогодні ввечері.' },
+  { en: "We're going to camp by the lake.", ua: 'Ми будемо таборувати біля озера.' },
+  { en: 'I hope you have a nice trip.', ua: 'Сподіваюся, у тебе буде гарна подорож.' },
+  { en: 'Care to join us?', ua: 'Хочеш приєднатися до нас?' },
+  { en: "We're not going to start until 7.", ua: 'Ми не почнемо до 7 години.' },
+  { en: 'Maybe you can bring dessert.', ua: 'Можливо, ти принесеш десерт.' },
+  { en: 'Lucky you!', ua: 'Щасливчик!' },
+  { en: 'How long are you going to be there?', ua: 'Скільки ти там будеш?' },
+  { en: "We're going to stay at a resort.", ua: 'Ми зупинимося в курортному готелі.' },
+  { en: "I'm excited about it!", ua: 'Я в захваті від цього!' },
+];
+
+const SPEAKING = [
+  {
+    title: 'Діалог 1 з 4',
+    interview: false,
+    lines: [
+      { role: 'Студент А', text: 'Що ти будеш робити сьогодні ввечері?' },
+      { role: 'Студент Б', text: 'Я просто залишуся вдома.' },
+      { role: 'Студент А', text: 'Я йду в кіно з другом. Хочеш приєднатися?' },
+      { role: 'Студент Б', text: 'Ні, дякую, я пропущу.' },
+      { role: 'Студент А', text: 'Ти впевнений? Буде весело!' },
+      { role: 'Студент Б', text: 'Я просто хочу відпочити цього вечора.' },
+      { role: 'Студент А', text: 'Гаразд, можливо наступного разу.' },
+      { role: 'Студент Б', text: 'Так, домовились!' },
+    ]
+  },
+  {
+    title: 'Діалог 2 з 4',
+    interview: false,
+    lines: [
+      { role: 'Студент А', text: 'Що ти будеш робити цього літа?' },
+      { role: 'Студент Б', text: 'Я поїду в гості до бабусі й дідуся.' },
+      { role: 'Студент А', text: 'Звучить чудово! Куди саме?' },
+      { role: 'Студент Б', text: 'Ми будемо таборувати біля озера.' },
+      { role: 'Студент А', text: 'Ви зупинитесь у будиночку?' },
+      { role: 'Студент Б', text: 'Ні, ми будемо в палатці.' },
+      { role: 'Студент А', text: 'Бажаю гарної подорожі!' },
+      { role: 'Студент Б', text: 'Дякую, буде дуже весело!' },
+    ]
+  },
+  {
+    title: 'Діалог 3 з 4',
+    interview: true,
+    note: '🎤 Студент А перекладає запитання англійською → Студент Б відповідає про себе',
+    lines: [
+      { role: 'Студент А', text: 'Що ти плануєш робити цього вечора?' },
+      { role: 'Студент Б', blank: true },
+      { role: 'Студент А', text: 'Чи підеш ти кудись на вихідних?' },
+      { role: 'Студент Б', blank: true },
+      { role: 'Студент А', text: 'Чи любиш ти ходити в кіно?' },
+      { role: 'Студент Б', blank: true },
+      { role: 'Студент А', text: 'Чи плануєш ти кудись поїхати цього літа?' },
+      { role: 'Студент Б', blank: true },
+      { role: 'Студент А', text: 'Чи любиш ти кемпінг чи готелі більше?' },
+      { role: 'Студент Б', blank: true },
+      { role: 'Студент А', text: 'Що ти любиш робити, коли просто відпочиваєш?' },
+      { role: 'Студент Б', blank: true },
+    ]
+  },
+  {
+    title: 'Діалог 4 з 4',
+    interview: true,
+    note: '🎤 Студент А перекладає запитання англійською → Студент Б відповідає про себе',
+    lines: [
+      { role: 'Студент А', text: 'Чи плануєш ти відпустку найближчим часом?' },
+      { role: 'Студент Б', blank: true },
+      { role: 'Студент А', text: 'Куди б ти хотів(ла) поїхати у відпустку?' },
+      { role: 'Студент Б', blank: true },
+      { role: 'Студент А', text: 'Скільки днів триватиме твоя відпустка?' },
+      { role: 'Студент Б', blank: true },
+      { role: 'Студент А', text: 'Чи любиш ти барбекю?' },
+      { role: 'Студент Б', blank: true },
+      { role: 'Студент А', text: 'Що б ти приніс(ла) на барбекю з друзями?' },
+      { role: 'Студент Б', blank: true },
+      { role: 'Студент А', text: 'Чи готовий(а) ти до подорожі прямо зараз?' },
+      { role: 'Студент Б', blank: true },
+    ]
+  },
+];
+
+const STEPS = [
+  { icon: '🎬', label: 'Watch' },
+  { icon: '📚', label: 'Слова' },
+  { icon: '🎧', label: 'Розмова 1' },
+  { icon: '🎧', label: 'Розмова 2' },
+  { icon: '🎧', label: 'Розмова 3' },
+  { icon: '🎧', label: 'Розмова 4' },
+  { icon: '🧩', label: 'Пазл' },
+  { icon: '📖', label: 'Читання' },
+  { icon: '🃏', label: 'Картки' },
+  { icon: '🗣️', label: 'Говоримо' },
+];
+
+/* ============ STATE ============ */
+const correctMap = {};
+const quizAnswered = {};
+const quizScores = { q1: null, q2: null, q3: null, q4: null };
+const puzzleScores = { p1: null, p2: null, p3: null, p4: null };
+const carState = { r: 0, sp: 0 };
+
+/* ============ STEPPER ============ */
+function buildStepper() {
+  const el = document.getElementById('stepper');
+  let html = '';
+  STEPS.forEach((s, i) => {
+    html += '<button class="step-btn' + (i === 0 ? ' active' : '') + '" id="sbtn-' + i + '" onclick="goStep(' + i + ')">' +
+      '<span class="ic">' + s.icon + '</span><span>' + s.label + '</span></button>';
+  });
+  el.innerHTML = html;
+}
+
+function goStep(i) {
+  document.querySelectorAll('.step-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.step-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('panel-' + i).classList.add('active');
+  document.getElementById('sbtn-' + i).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function markDone(i) {
+  const b = document.getElementById('sbtn-' + i);
+  if (b) b.classList.add('done');
+}
+
+/* ============ SPEECH ============ */
+function speak(text) {
+  if (!window.speechSynthesis) return;
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'en-US'; u.rate = 0.85;
+  speechSynthesis.cancel();
+  speechSynthesis.speak(u);
+}
+let listenIdx = 0;
+function listenAll() { listenIdx = 0; speakNext(); }
+function speakNext() {
+  if (listenIdx >= VOCAB.length) return;
+  const u = new SpeechSynthesisUtterance(VOCAB[listenIdx].en);
+  u.lang = 'en-US'; u.rate = 0.82;
+  u.onend = () => { listenIdx++; setTimeout(speakNext, 400); };
+  speechSynthesis.cancel();
+  speechSynthesis.speak(u);
+}
+
+/* ============ VOCAB GRID ============ */
+function buildVocab() {
+  let grid = '';
+  VOCAB.forEach(v => {
+    grid += '<div class="vocab-item">' +
+      '<div class="vocab-word">' + v.en +
+        '<div class="vocab-ua">' + v.ua + '</div>' +
+      '</div>' +
+      '<button class="speak-btn" onclick="speak(\'' + v.en.replace(/'/g, "\\'") + '\')">🔊</button>' +
+    '</div>';
+  });
+  document.getElementById('vocabGrid').innerHTML = grid;
+}
+
+/* ============ CONVERSATIONS ============ */
+function answerQuiz(qKey, qi, oi, ans, convIdx, btn) {
+  const ck = qKey + '-' + qi;
+  if (quizAnswered[ck]) return;
+  quizAnswered[ck] = true;
+  correctMap[ck] = (oi === ans);
+
+  const allOpts = btn.parentElement.querySelectorAll('.quiz-opt');
+  allOpts.forEach(b => b.disabled = true);
+  if (oi === ans) {
+    btn.classList.add('correct');
+  } else {
+    btn.classList.add('wrong');
+    allOpts[ans].classList.add('correct');
+  }
+
+  const total = CONVS[convIdx].questions.length;
+  const allDone = Array.from({ length: total }, (_, k) => !!quizAnswered[qKey + '-' + k]).every(Boolean);
+  if (allDone) {
+    let got = 0;
+    for (let k = 0; k < total; k++) { if (correctMap[qKey + '-' + k]) got++; }
+    quizScores[qKey] = { got, total };
+    updateFab();
+    markDone(convIdx + 2);
+    document.getElementById('qresult-' + convIdx).innerHTML =
+      '<div class="quiz-result ' + (got === total ? 'pass' : 'fail') + '">' +
+      (got === total ? '🏆' : '💪') + ' Результат: ' + got + '/' + total + '</div>';
+  }
+}
+
+function buildConvs() {
+  CONVS.forEach((c, i) => {
+    const qKey = 'q' + (i + 1);
+    let qHtml = '';
+    c.questions.forEach((q, qi) => {
+      let optsHtml = '';
+      q.opts.forEach((o, oi) => {
+        optsHtml += '<button class="quiz-opt" onclick="answerQuiz(\'' + qKey + '\',' + qi + ',' + oi + ',' + q.ans + ',' + i + ',this)">' + o + '</button>';
+      });
+      qHtml += '<div class="quiz-q"><p>' + (qi + 1) + '. ' + q.q + '</p>' + optsHtml + '</div>';
+    });
+
+    const html =
+      '<div class="card">' +
+        '<h2>🎧 ' + c.title + '</h2>' +
+        '<img class="conv-img" src="' + c.img + '" alt="' + c.title + '">' +
+        '<audio controls style="display:block;width:100%;margin-bottom:16px;">' +
+          '<source src="' + c.audio + '">' +
+          '<source src="' + c.fallback + '">' +
+        '</audio>' +
+        qHtml +
+        '<div id="qresult-' + i + '"></div>' +
+      '</div>' +
+      '<div class="card">' +
+        '<div class="nav-row">' +
+          '<button class="nav-btn secondary" onclick="goStep(' + (i + 1) + ')">← Назад</button>' +
+          '<button class="nav-btn" onclick="goStep(' + (i + 3 > 6 ? 6 : i + 3) + ')">Далі →</button>' +
+        '</div>' +
+      '</div>';
+    document.getElementById('panel-' + (i + 2)).innerHTML = html;
+  });
+}
+
+/* ============ PUZZLE ============ */
+function makeSel(word, pi, bank) {
+  const shuffled = [...bank].sort(() => Math.random() - 0.5);
+  let o = '<option value="">—</option>';
+  shuffled.forEach(w => { o += '<option value="' + w + '">' + w + '</option>'; });
+  return '<select class="pzl-sel" data-ans="' + word + '" data-pi="' + pi + '">' + o + '</select>';
+}
+
+function buildPuzzles() {
+  let pHtml = '';
+  PUZZLES.forEach((pz, pi) => {
+    let lh = '';
+    pz.lines.forEach(ln => {
+      if (ln.skip) {
+        lh += '<div class="pzl-line">' + ln.pre + '</div>';
+        return;
+      }
+      lh += '<div class="pzl-line">' + ln.pre + makeSel(ln.word, pi, pz.bank) + (ln.post || '');
+      if (ln.pre2 !== undefined) {
+        lh += ln.pre2 + makeSel(ln.word2, pi, pz.bank) + (ln.post2 || '');
+      }
+      lh += '</div>';
+    });
+
+    pHtml += '<div class="card" id="pzl-card-' + pi + '">' +
+      '<div style="font-weight:800;font-size:16px;margin-bottom:16px;">' + pz.title + '</div>' +
+      lh +
+      '<div class="pzl-audio-label">💡 Якщо треба — прослухай аудіо ще раз — ' + pz.title + '</div>' +
+      '<audio controls style="display:block;width:100%;">' +
+        '<source src="' + pz.audio + '">' +
+        '<source src="' + pz.fallback + '">' +
+      '</audio><br>' +
+      '<button class="check-btn" onclick="checkPuzzle(' + pi + ',\'p' + (pi + 1) + '\')">Перевірити</button>' +
+      '<div class="pzl-score" id="pzl-score-' + pi + '"></div>' +
+    '</div>';
+  });
+  document.getElementById('puzzleContainer').innerHTML = pHtml;
+}
+
+function checkPuzzle(pi, pKey) {
+  const card = document.getElementById('pzl-card-' + pi);
+  const sels = card.querySelectorAll('.pzl-sel[data-pi="' + pi + '"]');
+  let got = 0;
+  sels.forEach(sel => {
+    sel.classList.remove('correct', 'wrong');
+    if (sel.value === sel.dataset.ans) { sel.classList.add('correct'); got++; }
+    else sel.classList.add('wrong');
+  });
+  puzzleScores[pKey] = { got, total: sels.length };
+  updateFab();
+  markDone(6);
+  document.getElementById('pzl-score-' + pi).textContent = 'Результат: ' + got + '/' + sels.length;
+}
+
+/* ============ READING ============ */
+function buildReading() {
+  let rSlides = '';
+  CONVS.forEach((c, i) => {
+    let lines = c.text.map(l =>
+      '<div class="reading-line"><span class="reading-speaker">' + l.role + ':</span> ' + l.line + '</div>'
+    ).join('');
+    rSlides += '<div class="car-slide' + (i === 0 ? ' active' : '') + '" id="rslide-' + i + '">' +
+      '<div style="font-weight:800;margin-bottom:10px;color:var(--violet);">' + c.title + '</div>' +
+      '<div class="reading-conv">' + lines + '</div></div>';
+  });
+  document.getElementById('readingSlides').innerHTML = rSlides;
+}
+
+/* ============ FLASHCARDS ============ */
+function buildFlashcards() {
+  let html = '';
+  FLASHCARDS.forEach((f, i) => {
+    html += '<div class="fc-card" id="fc-' + i + '" onclick="flipCard(' + i + ')">' +
+      '<div class="fc-inner">' +
+        '<div class="fc-front">' + f.en + '<div class="hint">🇬🇧 Перекладай українською</div></div>' +
+        '<div class="fc-back">' + f.ua + '</div>' +
+      '</div></div>';
+  });
+  document.getElementById('fcGrid').innerHTML = html;
+}
+function flipCard(i) { document.getElementById('fc-' + i).classList.toggle('flipped'); markDone(8); }
+let allFlipped = false;
+function flipAll() {
+  allFlipped = !allFlipped;
+  document.querySelectorAll('.fc-card').forEach(c => c.classList.toggle('flipped', allFlipped));
+}
+
+/* ============ SPEAKING ============ */
+function buildSpeaking() {
+  let spSlides = '';
+  SPEAKING.forEach((d, i) => {
+    let lines = '';
+    d.lines.forEach(ln => {
+      if (ln.blank) {
+        lines += '<div class="sp-line"><span class="sp-role">' + ln.role + ':</span>' +
+          '<span class="sp-blank">відповідає про себе англійською...</span></div>';
+      } else {
+        lines += '<div class="sp-line"><span class="sp-role">' + ln.role + ':</span> ' + ln.text + '</div>';
+      }
+    });
+    spSlides += '<div class="car-slide' + (i === 0 ? ' active' : '') + '" id="spslide-' + i + '">' +
+      '<div style="font-weight:800;margin-bottom:10px;color:var(--violet);">' + d.title + '</div>' +
+      (d.note ? '<div class="sp-interview-note">' + d.note + '</div>' : '') +
+      lines + '</div>';
+  });
+  document.getElementById('speakingSlides').innerHTML = spSlides;
+}
+
+/* ============ CAROUSEL ============ */
+function carNav(id, dir) {
+  carState[id] = Math.max(0, Math.min(3, carState[id] + dir));
+  const idx = carState[id];
+  const prefix = id === 'r' ? 'rslide' : 'spslide';
+  document.querySelectorAll('[id^="' + prefix + '"]').forEach((s, i) => s.classList.toggle('active', i === idx));
+  document.getElementById(id + 'prev').disabled = idx === 0;
+  document.getElementById(id + 'next').disabled = idx === 3;
+  document.getElementById(id + 'counter').textContent = (idx + 1) + ' / 4';
+  if (id === 'r' && idx === 3) markDone(7);
+  if (id === 'sp' && idx === 3) markDone(9);
+}
+
+/* ============ RESULTS ============ */
+function updateFab() {
+  let g = 0, t = 0;
+  Object.values(quizScores).forEach(s => { if (s) { g += s.got; t += s.total; } });
+  Object.values(puzzleScores).forEach(s => { if (s) { g += s.got; t += s.total; } });
+  document.getElementById('fabScore').textContent = g + '/' + t;
+}
+
+function openResults() {
+  let rows = '', g = 0, t = 0;
+  for (let i = 1; i <= 4; i++) {
+    const s = quizScores['q' + i];
+    const v = s ? s.got + '/' + s.total : '—';
+    if (s) { g += s.got; t += s.total; }
+    rows += '<tr><td>Quiz ' + i + '</td><td>' + v + '</td></tr>';
+  }
+  for (let i = 1; i <= 4; i++) {
+    const s = puzzleScores['p' + i];
+    const v = s ? s.got + '/' + s.total : '—';
+    if (s) { g += s.got; t += s.total; }
+    rows += '<tr><td>Puzzle ' + i + '</td><td>' + v + '</td></tr>';
+  }
+  document.getElementById('resultsBody').innerHTML = rows;
+  const pct = t > 0 ? Math.round(g / t * 100) : 0;
+  const medal = pct >= 90 ? '🏆' : pct >= 70 ? '🌟' : pct >= 50 ? '👍' : '💪';
+  document.getElementById('resultsTotal').textContent = medal + ' ' + g + '/' + t + ' — ' + pct + '%';
+
+  let txt = 'A2-05 Going To (Future Tense)\n' + '─'.repeat(28) + '\n';
+  for (let i = 1; i <= 4; i++) { const s = quizScores['q' + i]; txt += 'Quiz ' + i + ': ' + (s ? s.got + '/' + s.total : '—') + '\n'; }
+  for (let i = 1; i <= 4; i++) { const s = puzzleScores['p' + i]; txt += 'Puzzle ' + i + ': ' + (s ? s.got + '/' + s.total : '—') + '\n'; }
+  txt += '─'.repeat(28) + '\nЗагалом: ' + g + '/' + t + ' (' + pct + '%) ' + medal;
+  document.getElementById('resultsText').value = txt;
+  document.getElementById('resultsModal').classList.add('open');
+}
+function closeResults() { document.getElementById('resultsModal').classList.remove('open'); }
+function copyResults() {
+  const ta = document.getElementById('resultsText');
+  ta.select();
+  document.execCommand('copy');
+}
+
+/* ============ INIT ============ */
+buildStepper();
+buildVocab();
+buildConvs();
+buildPuzzles();
+buildReading();
+buildFlashcards();
+buildSpeaking();
+</script>
+</body>
+</html>
